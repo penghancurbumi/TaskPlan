@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.login-page{
+  background: #fff;
+  width: 100%;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+ .login-page .form-box  {
+  width: 340px;
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.login-page h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 700;
+  font-size: 30px;
+  color: #000;
+}
+
+.login-page label {
+  font-size: 12px;
+  font-weight: 400;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.login-page input {
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.wrapper-password {
+  position: relative;
+  width: 100%;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.wrapper-password input {
+  margin-bottom: 0;
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  box-sizing: border-box;
+  display: block;
+}
+
+.input-error {
+    border: 1px solid #bb0000 !important;
+}
+
+.login-page .eye-icon {
+  top: 50%;
+  position: absolute;
+  right: 12px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color:#666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-page .error-box {
+  color: #710000;
+  background-color: #FFC4C4;
+  padding: 12px;
+  font-size: 12px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.login-page .input-field-container input.input-error {
+    margin-bottom: 0px !important;
+}
+
+.login-page .error-msg {
+    color: #bb0000;
+    font-size: 10px !important;
+    margin-top: 4px;
+    margin-bottom: 10px;
+    display: block;
+    text-align: left;
+    width: 100%;
+    align-self: flex-start;
+}
+
+.login-page .forgot-password { 
+  display: block;
+  text-decoration: none; 
+  text-align: left; 
+  color: #000; 
+  font-weight: bold; 
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.login-page button {
+  width: 100%;
+  padding: 12px;
+  background-color: #000;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 20px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+.login-page p {
+  font-size: 12px;
+  text-align: center;
+  margin-bottom: 10px;
+  margin-top: 5px;
+}
+
+.login-page p span {
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.login-page .link {
+  cursor: pointer;
+}
+
+.login-page .text {
+  text-align: left;
+}
+

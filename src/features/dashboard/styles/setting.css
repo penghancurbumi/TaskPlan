@@ -1,0 +1,156 @@
+teks theme ini belum di tengah *{
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.setting-page{
+    display: flex;
+    flex-direction: column;
+}
+
+.setting-page h2 {
+    color: var(--text-primary);
+    margin-top: 30px;
+    text-align: left;
+    font-size: 25px;
+    font-weight: 500;
+    margin-left: 50px;
+}
+
+.setting-fitur {
+    position: relative;
+    flex-direction: column;
+    margin-left: 50px;
+    max-width: 750px;
+    width: 100%;
+    min-height: 30px;
+    background:var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center; 
+    justify-content: space-between; 
+    overflow: hidden; 
+}
+
+.setting-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 30px;
+    min-height: 30px;
+    width: 100%;
+    cursor: pointer;
+}
+
+
+.setting-fitur label{
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.setting-fitur.open{
+    height: 300px;
+    align-items: flex-start;
+}
+
+.theme-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    justify-content: center;
+    cursor: pointer;
+}
+
+
+.night-mode,
+.light-mode{
+    width: 320px;
+    background: var(--bg-color);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    margin: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.card-top {
+    height: 160px;
+    background: #e0dfdf;
+}
+
+.card-bottom{
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.night-mode:hover,
+.light-mode:hover{
+    width: 320px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.night-mode.active,
+.light-mode.active{
+    width: 320px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.circle{
+    height: 15px;
+    width: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    border: 1px solid #e0e0e0;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle-inner{
+    width: 10px;
+    height: 10px;
+    background-color: #000000;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: 0.2s ease;
+}
+
+.circle-inner.active{
+    transform: scale(1);
+}
+
+.card-bottom p{
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 15px;
+    margin: 0;
+}
+
+.card-top {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+
+.card-top img {
+    width: 200px;
+    height: 120px;
+    object-fit: contain;
+    border: 1px solid #e0e0e0;
+}
+
+body.night-mode{
+    background: #111;
+    color: #fff;
+}
+
+body.light-mode{
+    background: #fff;
+    color: #000;
+}
