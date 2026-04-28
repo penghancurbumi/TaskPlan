@@ -4,7 +4,7 @@ import { IoIosArrowUp } from "react-icons/io";
 import frame10 from '@/assets/frame10.png' 
 import frame11 from '@/assets/frame11.png' 
 import { ThemeContext } from "../../context/ThemeContext";
-import "../../styles/setting.css"
+import "./setting.css"
 
 const Setting = () => {
 

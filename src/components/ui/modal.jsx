@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Icon } from "@iconify/react";
-import DateInput from "./dateInput";
+import { DateInput } from "./dateInput";
 
 const tagOptions = ["website", "UI/UX", "marketing", "Portofolio", "Marketing", "Manajemen"];
 

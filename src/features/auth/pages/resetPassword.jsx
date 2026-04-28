@@ -1,83 +1,167 @@
-import React, { useId, useState } from "react";
-import '../styles/resetPassword.css'
+import React, { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
-import axios from "axios";
 import authServices from "../../../features/dashboard/service/authService";
 
-const resetPassword = () =>{
-    const [currentPassword, setCurrentPassword] = useState('')
-    const [newPassword, setNewPassword] = useState('')
-    const [showCurrentPassword, setShowCurrentPassword] = useState(false)
-    const [showNewPassword, setShowNewPassword] = useState(false)
-    const navigate = useNavigate()
-    const { state } = useLocation()
-    const userId = state?.userId
-    const [error, setError] = useState('')
+const ResetPassword = () => {
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  const userId = state?.userId;
 
-    const handleSubmit = async (e) => {
-      e.preventDefault() 
-      setError({
-        useId:"",
-        currentPassword:"",
-        newPassword:""
-      })
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
 
-      try {
-          const result = await authServices.resetPassword( userId,  currentPassword, newPassword)
-          if (result?.success){
-            navigate("/login")
-          }
-        } catch(error) {
-          const serverMessage = error.response?.data?.message || "Reset Password failed"
-          const field = error.response?.data?.field
-          setError({
-            userId: field === "userId" ? serverMessage:"",
-            currentPassword: field === "currentPassword" ? serverMessage:"",
-            newPassword: field === "newPassword" ? serverMessage:""
-          })
+  const [error, setError] = useState({
+    userId: "",
+    currentPassword: "",
+    newPassword: ""
+  });
 
-        }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setError({
+      userId: "",
+      currentPassword: "",
+      newPassword: ""
+    });
+
+    try {
+      const result = await authServices.resetPassword(
+        userId,
+        currentPassword,
+        newPassword
+      );
+
+      if (result?.success) {
+        navigate("/login");
       }
- return (
-  <div className="reset-password">
-        <div className="form-box active">
-              <form onSubmit={handleSubmit}>
-                <h2>Reset Password</h2>
-                <label>Current password</label>
-                <div className="wrapped-password">
-                    <input 
-                      className={error.currentPassword ? "input-error" : ""}
-                      type={showCurrentPassword ? "text" : "password"} 
-                      placeholder='Enter your password'
-                      value={currentPassword} 
-                      onChange={(e) =>setCurrentPassword(e.target.value)} 
-                      required/>
-                    <div className="eye-icon" onClick={() => setShowCurrentPassword(!showCurrentPassword)}>{showCurrentPassword ? <EyeOff size={18}/> : <Eye size={18}/>}</div>
-                    {error.currentPassword && <a className="error-msg">{error.currentPassword}</a>}
-                </div>
-                <label>New Password</label>
-                <div className="wrapped-password">
-                  <div className="input-field-container">
-                      <input
-                      className={error.newPassword ? "input-error" : ""}
-                      type={showNewPassword ? "text" : "password"} 
-                      placeholder='Enter your new password' 
-                      value={newPassword} 
-                      onChange={(e) => setNewPassword(e.target.value)}
-                      required/>
-                    <div className="eye-icon" onClick={() => setShowNewPassword(!showNewPassword)}>{showNewPassword ? <EyeOff size={18}/> : <Eye size={18}/>}</div>
-                    </div>
-                    {error.newPassword && <a className="error-reset">{error.newPassword}</a>}
-                </div>
-                {error.email && <div className="error-registered">{error.email}</div>}
-                <a>Must be an least 8-characters log.</a>
-                <button type='submit'>Reset Password</button>
-            </form>
-        </div>
-      </div>
-     
-    )
-}
+    } catch (err) {
+      const serverMessage =
+        err.response?.data?.message || "Reset Password failed";
+      const field = err.response?.data?.field;
 
-export default resetPassword
+      setError({
+        userId: field === "userId" ? serverMessage : "",
+        currentPassword:
+          field === "currentPassword" ? serverMessage : "",
+        newPassword:
+          field === "newPassword" ? serverMessage : ""
+      });
+    }
+  };
+
+  return (
+    <div className="w-full min-h-screen flex items-center justify-center bg-[#f5f5f5]">
+      <div className="w-[340px] bg-white py-[40px] px-[30px] rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
+        
+        <form onSubmit={handleSubmit}>
+          
+          {/* Title */}
+          <h2 className="text-center mb-[30px] text-[20px] font-bold text-[#000000]">
+            Reset Password
+          </h2>
+
+          {/* Current Password */}
+          <label className="text-[12px] mb-[6px] block text-[#000000]">
+            Current password
+          </label>
+          <div className="relative mb-[5px] flex items-center">
+            <input
+              type={showCurrentPassword ? "text" : "password"}
+              placeholder="Enter your password"
+              value={currentPassword}
+              onChange={(e) =>
+                setCurrentPassword(e.target.value)
+              }
+              required
+              className={`w-full py-[10px] px-[12px] border rounded-[4px] ${
+                error.currentPassword
+                  ? "border-[#bb0000]"
+                  : "border-[#ddd]"
+              }`}
+            />
+
+            <div
+              className="absolute right-[12px] top-[40%] -translate-y-1/2 text-[#666] cursor-pointer z-[5]"
+              onClick={() =>
+                setShowCurrentPassword(!showCurrentPassword)
+              }
+            >
+              {showCurrentPassword ? (
+                <EyeOff size={18} />
+              ) : (
+                <Eye size={18} />
+              )}
+            </div>
+          </div>
+
+          {error.currentPassword && (
+            <p className="text-[#bb0000] text-[10px] mt-[4px] mb-[10px] text-left">
+              {error.currentPassword}
+            </p>
+          )}
+
+          {/* New Password */}
+          <label className="text-[12px] mb-[6px] block text-[#000000]">
+            New Password
+          </label>
+          <div className="relative mb-[5px] flex items-center">
+            <input
+              type={showNewPassword ? "text" : "password"}
+              placeholder="Enter your new password"
+              value={newPassword}
+              onChange={(e) =>
+                setNewPassword(e.target.value)
+              }
+              required
+              className={`w-full py-[10px] px-[12px] border rounded-[4px] ${
+                error.newPassword
+                  ? "border-[#bb0000]"
+                  : "border-[#ddd]"
+              }`}
+            />
+
+            <div
+              className="absolute right-[12px] top-[40%] -translate-y-1/2 text-[#666] cursor-pointer z-[5]"
+              onClick={() =>
+                setShowNewPassword(!showNewPassword)
+              }
+            >
+              {showNewPassword ? (
+                <EyeOff size={18} />
+              ) : (
+                <Eye size={18} />
+              )}
+            </div>
+          </div>
+
+          {/* Error Box */}
+          {error.newPassword && (
+            <div className="text-[#710000] bg-[#FFC4C4] p-[12px] text-[12px] mb-[10px] text-left">
+              {error.newPassword}
+            </div>
+          )}
+
+          {/* Info */}
+          <span className="text-[12px] text-left mb-[10px] mt-[5px] text-[#000000]">
+            Must be at least 8 characters long.
+          </span>
+
+          {/* Button */}
+          <button
+            type="submit"
+            className="w-full py-[12px] bg-[#000000] text-white rounded-[5px] text-[12px] font-bold mt-[10px] mb-[20px]"
+          >
+            Reset Password
+          </button>
+
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default ResetPassword;
